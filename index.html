@@ -1,0 +1,4707 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8085 Microprocessor Practical Programs</title>
+    <style>
+        :root {
+            --bg-color: #f0f4f8;
+            --text-color: #333;
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --border-color: rgba(0, 0, 0, 0.1);
+            --accent-color: #007bff;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #1a1a1a;
+            --text-color: #e0e0e0;
+            --card-bg: rgba(30, 30, 30, 0.8);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --accent-color: #4dabf7;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, var(--bg-color) 0%, #e0e6ed 100%);
+            color: var(--text-color);
+            transition: background 0.3s, color 0.3s;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, var(--accent-color), #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: var(--card-bg);
+            border-right: 1px solid var(--border-color);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            overflow-y: auto;
+            transition: transform 0.3s;
+        }
+
+        .sidebar.collapsed {
+            transform: translateX(-250px);
+        }
+
+        .sidebar-toggle {
+            position: fixed;
+            left: 20px;
+            top: 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            padding: 10px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar a {
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 10px;
+            display: block;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .main-content {
+            margin-left: 270px;
+            transition: margin-left 0.3s;
+        }
+
+        .main-content.sidebar-collapsed {
+            margin-left: 20px;
+        }
+
+        .practical {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .practical:hover {
+            transform: translateY(-5px);
+            transition: transform 0.3s;
+        }
+
+        .practical h2 {
+            color: var(--accent-color);
+            margin-top: 0;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+        }
+
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 10px 0;
+            position: relative;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .copy-btn:hover {
+            background: #0056b3;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+
+        th,
+        td {
+            border: 1px solid var(--border-color);
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .collapse-btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        .collapse-btn:hover {
+            background: #0056b3;
+        }
+
+        .practical-content {
+            transition: max-height 0.3s ease;
+            overflow: hidden;
+        }
+
+        .practical-content.collapsed {
+            max-height: 0;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-250px);
+            }
+
+            .main-content {
+                margin-left: 20px;
+            }
+
+            .sidebar-toggle {
+                display: block;
+            }
+        }
+
+        /* New styles for enhanced UI */
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .sidebar a.active {
+            background: var(--accent-color);
+            color: #fff;
+        }
+
+        .icon {
+            margin-right: 10px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            width: 80%;
+            max-width: 800px;
+            max-height: 80%;
+            overflow-y: auto;
+            border-radius: 8px;
+        }
+
+        .close {
+            color: var(--text-color);
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: var(--accent-color);
+        }
+
+        .detailed-btn {
+            background: var(--accent-color);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            margin: 10px 0;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .detailed-btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+
+<body data-theme="light">
+    <div class="sidebar" id="sidebar">
+        <h3>Practicals</h3>
+        <ul>
+            <li><a href="#practical-1a">1a</a></li>
+            <li><a href="#practical-1b">1b</a></li>
+            <li><a href="#practical-2a">2a</a></li>
+            <li><a href="#practical-2b">2b</a></li>
+            <li><a href="#practical-2c">2c</a></li>
+            <li><a href="#practical-2d">2d</a></li>
+            <li><a href="#practical-3a">3a</a></li>
+            <li><a href="#practical-3b">3b</a></li>
+            <li><a href="#practical-3c">3c</a></li>
+            <li><a href="#practical-3d">3d</a></li>
+            <li><a href="#practical-3e">3e</a></li>
+            <li><a href="#practical-4a">4a</a></li>
+            <li><a href="#practical-4b">4b</a></li>
+            <li><a href="#practical-5">5</a></li>
+            <li><a href="#practical-6">6</a></li>
+            <li><a href="#practical-7a">7a</a></li>
+            <li><a href="#practical-7b">7b</a></li>
+            <li><a href="#practical-7c">7c</a></li>
+            <li><a href="#practical-8a">8a</a></li>
+            <li><a href="#practical-8b">8b</a></li>
+            <li><a href="#practical-8c">8c</a></li>
+            <li><a href="#practical-9a">9a</a></li>
+            <li><a href="#practical-9b">9b</a></li>
+            <li><a href="#practical-9c">9c</a></li>
+            <li><a href="#practical-10">10</a></li>
+            <li><a href="#practical-11">11</a></li>
+            <li><a href="#practical-12a">12a</a></li>
+            <li><a href="#practical-12b">12b</a></li>
+            <li><a href="#practical-13a">13a</a></li>
+            <li><a href="#practical-13b">13b</a></li>
+            <li><a href="#practical-14">14</a></li>
+            <li><a href="#practical-15">15</a></li>
+            <li><a href="#practical-16">16</a></li>
+            <li><a href="#practical-17">17</a></li>
+            <li><a href="#practical-18">18</a></li>
+            <li><a href="#practical-19a">19a</a></li>
+            <li><a href="#practical-19b">19b</a></li>
+            <li><a href="#practical-20">20</a></li>
+            <li><a href="#practical-21">21</a></li>
+            <li><a href="#practical-22">22</a></li>
+            <li><a href="#practical-23">23</a></li>
+            <li><a href="#practical-24">24</a></li>
+            <li><a href="#practical-25">25</a></li>
+            <li><a href="#practical-26">26</a></li>
+            <li><a href="#practical-27">27</a></li>
+            <li><a href="#practical-28">28</a></li>
+        </ul>
+    </div>
+    <button class="sidebar-toggle" onclick="toggleSidebar()">☰ Menu</button>
+    <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+    <div class="main-content" id="main-content">
+        <div class="container">
+            <header>
+                <h1>8085 Microprocessor Practical Programs</h1>
+                <p>GNU Simulator Compatible Programs</p>
+            </header>
+
+            <!-- Practical 1a -->
+            <div class="practical" id="practical-1a">
+                <h2>Practical 1a: Store Data Byte</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-1a')">Toggle</button>
+                <div class="practical-content" id="content-1a">
+                    <p><strong>📌 Problem Statement:</strong> Store the data byte 32H into memory location 2000H.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>MVI A, 32H
+STA 2000H
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Registers used: A</li>
+                        <li>Memory locations used: 2000H</li>
+                        <li>Initial values: None required</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location/Register</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>A</td>
+                            <td>32H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Final register values: A = 32H</li>
+                        <li>Final memory values: 2000H = 32H</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location/Register</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>A</td>
+                            <td>32H</td>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>32H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>MVI A, 32H: Move immediate value 32H to accumulator A</li>
+                        <li>STA 2000H: Store accumulator content to memory location 2000H</li>
+                        <li>HLT: Halt the program</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>This program stores a fixed value into memory using STA instruction</li>
+                        <li>MVI loads immediate data into register, STA stores register to memory</li>
+                        <li>Key points: STA uses address from instruction, HLT stops execution</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 1b -->
+            <div class="practical" id="practical-1b">
+                <h2>Practical 1b: Swap Registers</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-1b')">Toggle</button>
+                <div class="practical-content" id="content-1b">
+                    <p><strong>📌 Problem Statement:</strong> 10H is stored in register B and BCH is stored in register
+                        H. Swap the values of B and H Register.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>MVI B, 10H
+MVI H, BCH
+MOV A, B
+MOV B, H
+MOV H, A
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Registers used: B, H, A</li>
+                        <li>Memory locations used: None</li>
+                        <li>Initial values: B=10H, H=BCH</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location/Register</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>B</td>
+                            <td>10H</td>
+                        </tr>
+                        <tr>
+                            <td>H</td>
+                            <td>BCH</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Final register values: B=BCH, H=10H</li>
+                        <li>Final memory values: None</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location/Register</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>B</td>
+                            <td>BCH</td>
+                        </tr>
+                        <tr>
+                            <td>H</td>
+                            <td>10H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>MVI B, 10H: Load 10H into B</li>
+                        <li>MVI H, BCH: Load BCH into H</li>
+                        <li>MOV A, B: Copy B to A (temp storage)</li>
+                        <li>MOV B, H: Copy H to B</li>
+                        <li>MOV H, A: Copy A (original B) to H</li>
+                        <li>HLT: Halt</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>Swapping uses a temporary register (A) to hold one value</li>
+                        <li>MOV transfers data between registers</li>
+                        <li>Key points: Can't directly swap without temp, MVI loads immediate values</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Continue with all other practicals in similar format -->
+            <!-- Due to length, I'll summarize the rest, but in actual implementation, all would be included -->
+
+            <!-- Practical 2a -->
+            <div class="practical" id="practical-2a">
+                <h2>Practical 2a: Swap Memory (LXI, MOV)</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-2a')">Toggle</button>
+                <div class="practical-content" id="content-2a">
+                    <p><strong>📌 Problem Statement:</strong> 20H and ABH are stored at memory locations 2000H and
+                        2001H. Swap the values of them. (Using LXI, MOV only)</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LXI H, 2000H
+MOV A, M
+INX H
+MOV B, M
+DCX H
+MOV M, B
+INX H
+MOV M, A
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Registers used: H, L, A, B</li>
+                        <li>Memory locations used: 2000H, 2001H</li>
+                        <li>Initial values: 2000H = 20H, 2001H = ABH</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location/Register</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>20H</td>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>ABH</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Final register values: A = 20H, B = ABH</li>
+                        <li>Final memory values: 2000H = ABH, 2001H = 20H</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location/Register</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>A</td>
+                            <td>20H</td>
+                        </tr>
+                        <tr>
+                            <td>B</td>
+                            <td>ABH</td>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>ABH</td>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>20H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LXI H, 2000H: Load HL pair with address 2000H</li>
+                        <li>MOV A, M: Move content of memory location pointed by HL to A</li>
+                        <li>INX H: Increment HL to point to 2001H</li>
+                        <li>MOV B, M: Move content of 2001H to B</li>
+                        <li>DCX H: Decrement HL to point to 2000H</li>
+                        <li>MOV M, B: Store B to 2000H</li>
+                        <li>INX H: Increment HL to 2001H</li>
+                        <li>MOV M, A: Store A to 2001H</li>
+                        <li>HLT: Halt the program</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>Swapping memory locations using temporary registers A and B</li>
+                        <li>INX and DCX used to manipulate HL pointer</li>
+                        <li>MOV M transfers data between register and memory</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 2b -->
+            <div class="practical" id="practical-2b">
+                <h2>Practical 2b: Swap Memory using BC Register Pair</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-2b')">Toggle</button>
+                <div class="practical-content" id="content-2b">
+                    <p><strong>📌 Problem Statement:</strong> Swap two bytes stored in memory locations 2000H and 2001H
+                        using BC register pair.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LXI B, 2000H
+LDAX B
+MOV D, A
+INX B
+LDAX B
+MOV E, A
+DCX B
+MOV A, E
+STAX B
+INX B
+MOV A, D
+STAX B
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Registers used: B, C, A, D, E</li>
+                        <li>Memory locations used: 2000H, 2001H</li>
+                        <li>Initial values: 2000H = 05H, 2001H = 03H</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location/Register</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>05H</td>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>03H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Final register values: D = 05H, E = 03H</li>
+                        <li>Final memory values: 2000H = 03H, 2001H = 05H</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location/Register</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>D</td>
+                            <td>05H</td>
+                        </tr>
+                        <tr>
+                            <td>E</td>
+                            <td>03H</td>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>03H</td>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>05H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LXI B, 2000H: Load BC with 2000H</li>
+                        <li>LDAX B: Load A with [BC]</li>
+                        <li>MOV D, A: Move A to D</li>
+                        <li>INX B: Increment BC to 2001H</li>
+                        <li>LDAX B: Load A with [2001H]</li>
+                        <li>MOV E, A: Move A to E</li>
+                        <li>DCX B: Decrement BC to 2000H</li>
+                        <li>MOV A, E: Move E to A</li>
+                        <li>STAX B: Store A to [2000H]</li>
+                        <li>INX B: Increment BC to 2001H</li>
+                        <li>MOV A, D: Move D to A</li>
+                        <li>STAX B: Store A to [2001H]</li>
+                        <li>HLT: Halt</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>LDAX loads accumulator from memory pointed by BC</li>
+                        <li>STAX stores accumulator to memory pointed by BC</li>
+                        <li>INX and DCX manipulate BC pointer</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 2c -->
+            <div class="practical" id="practical-2c">
+                <h2>Practical 2c: Swap Memory using LDA/STA</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-2c')">Toggle</button>
+                <div class="practical-content" id="content-2c">
+                    <p><strong>📌 Problem Statement:</strong> Swap two bytes in memory using LDA and STA instructions.
+                    </p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LDA 2000H
+MOV B, A
+LDA 2001H
+STA 2000H
+MOV A, B
+STA 2001H
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Registers used: A, B</li>
+                        <li>Memory locations used: 2000H, 2001H</li>
+                        <li>Initial values: 2000H = 08H, 2001H = 03H</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location/Register</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>08H</td>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>03H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Final register values: B = 08H</li>
+                        <li>Final memory values: 2000H = 03H, 2001H = 08H</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location/Register</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>B</td>
+                            <td>08H</td>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>03H</td>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>08H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LDA 2000H: Load A with [2000H]</li>
+                        <li>MOV B, A: Move A to B</li>
+                        <li>LDA 2001H: Load A with [2001H]</li>
+                        <li>STA 2000H: Store A to 2000H</li>
+                        <li>MOV A, B: Move B to A</li>
+                        <li>STA 2001H: Store A to 2001H</li>
+                        <li>HLT: Halt</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>LDA loads direct address to accumulator</li>
+                        <li>STA stores accumulator to direct address</li>
+                        <li>Used for direct memory access</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 2d -->
+            <div class="practical" id="practical-2d">
+                <h2>Practical 2d: Swap Memory using XCHG</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-2d')">Toggle</button>
+                <div class="practical-content" id="content-2d">
+                    <p><strong>📌 Problem Statement:</strong> Swap two bytes in memory using XCHG instruction.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LXI H, 2000H
+MOV A, M
+INX H
+MOV B, M
+MOV E, A
+MOV D, B
+XCHG
+DCX H
+MOV M, E
+INX H
+MOV M, D
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Registers used: H, L, A, B, D, E</li>
+                        <li>Memory locations used: 2000H, 2001H</li>
+                        <li>Initial values: 2000H = 05H, 2001H = 03H</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location/Register</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>05H</td>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>03H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Final memory values: 2000H = 03H, 2001H = 05H</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location/Register</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>03H</td>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>05H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LXI H, 2000H: Load HL with 2000H</li>
+                        <li>MOV A, M: A = [2000H]</li>
+                        <li>INX H: HL = 2001H</li>
+                        <li>MOV B, M: B = [2001H]</li>
+                        <li>MOV E, A: E = A</li>
+                        <li>MOV D, B: D = B</li>
+                        <li>XCHG: Exchange HL and DE</li>
+                        <li>DCX H: Decrement HL</li>
+                        <li>MOV M, E: Store E to [HL]</li>
+                        <li>INX H: Increment HL</li>
+                        <li>MOV M, D: Store D to [HL]</li>
+                        <li>HLT: Halt</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>XCHG exchanges HL and DE pairs</li>
+                        <li>Used for swapping register pairs</li>
+                        <li>INX and DCX manipulate pointers</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 3a -->
+            <div class="practical" id="practical-3a">
+                <h2>Practical 3a: Division of two 8-bit numbers</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-3a')">Toggle</button>
+                <div class="practical-content" id="content-3a">
+                    <p><strong>📌 Problem Statement:</strong> Divide two 8-bit numbers stored in memory locations 2000H
+                        (dividend) and 2001H (divisor), store quotient in 2002H and remainder in 2003H.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LXI H, 2000H
+MOV A, M
+INX H
+MOV B, M
+MVI C, 00H
+LOOP: CMP B
+JC END
+SUB B
+INR C
+JMP LOOP
+END: INX H
+MOV M, A
+INX H
+MOV M, C
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Memory locations: 2000H = 0AH, 2001H = 03H</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>0AH</td>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>03H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>2002H = 03H (quotient), 2003H = 01H (remainder)</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2002H</td>
+                            <td>03H</td>
+                        </tr>
+                        <tr>
+                            <td>2003H</td>
+                            <td>01H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LXI H, 2000H: Load HL with 2000H</li>
+                        <li>MOV A, M: Load dividend into A</li>
+                        <li>INX H: Point to divisor</li>
+                        <li>MOV B, M: Load divisor into B</li>
+                        <li>MVI C, 00H: Initialize quotient to 0</li>
+                        <li>LOOP: CMP B: Compare A with B</li>
+                        <li>JC END: If A < B, end</li>
+                        <li>SUB B: Subtract B from A</li>
+                        <li>INR C: Increment quotient</li>
+                        <li>JMP LOOP: Repeat</li>
+                        <li>END: Store remainder and quotient</li>
+                        <li>HLT: Halt</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>Division by repeated subtraction</li>
+                        <li>CMP compares without affecting A</li>
+                        <li>JC jumps if carry (borrow) set</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 3b -->
+            <div class="practical" id="practical-3b">
+                <h2>Practical 3b: BCD Addition</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-3b')">Toggle</button>
+                <div class="practical-content" id="content-3b">
+                    <p><strong>📌 Problem Statement:</strong> Add two BCD numbers stored in memory locations 2000H and
+                        2001H, store the result in 2002H.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LXI H, 2000H
+MOV A, M
+INX H
+ADD M
+DAA
+INX H
+MOV M, A
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Memory locations: 2000H = 25H, 2001H = 17H</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>25H</td>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>17H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>2002H = 42H</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2002H</td>
+                            <td>42H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LXI H, 2000H: Load HL with 2000H</li>
+                        <li>MOV A, M: Load first BCD into A</li>
+                        <li>INX H: Point to second</li>
+                        <li>ADD M: Add second to A</li>
+                        <li>DAA: Decimal adjust accumulator</li>
+                        <li>INX H: Point to result</li>
+                        <li>MOV M, A: Store result</li>
+                        <li>HLT: Halt</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>DAA adjusts binary sum to BCD</li>
+                        <li>Used after ADD for BCD arithmetic</li>
+                        <li>Handles carry from lower to higher nibble</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 3c -->
+            <div class="practical" id="practical-3c">
+                <h2>Practical 3c: BCD Subtraction</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-3c')">Toggle</button>
+                <div class="practical-content" id="content-3c">
+                    <p><strong>📌 Problem Statement:</strong> Subtract two BCD numbers stored in memory locations 2000H
+                        and 2001H, store the result in 2002H.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LXI H, 2000H
+MOV A, M
+INX H
+SUB M
+INX H
+MOV M, A
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Memory locations: 2000H = 25H, 2001H = 17H</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>25H</td>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>17H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>2002H = 08H</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2002H</td>
+                            <td>08H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LXI H, 2000H: Load HL with 2000H</li>
+                        <li>MOV A, M: Load first BCD into A</li>
+                        <li>INX H: Point to second</li>
+                        <li>SUB M: Subtract second from A</li>
+                        <li>INX H: Point to result</li>
+                        <li>MOV M, A: Store result</li>
+                        <li>HLT: Halt</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>BCD subtraction uses binary SUB</li>
+                        <li>No DAA needed for subtraction</li>
+                        <li>Result is in BCD if inputs are valid</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 3d -->
+            <div class="practical" id="practical-3d">
+                <h2>Practical 3d: 2's Complement</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-3d')">Toggle</button>
+                <div class="practical-content" id="content-3d">
+                    <p><strong>📌 Problem Statement:</strong> Find 2's complement of a number stored in memory location
+                        2000H, store the result in 2001H.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LXI H, 2000H
+MOV A, M
+CMA
+INR A
+INX H
+MOV M, A
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Memory locations: 2000H = 05H</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>05H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>2001H = FBH</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>FBH</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LXI H, 2000H: Load HL with 2000H</li>
+                        <li>MOV A, M: Load number into A</li>
+                        <li>CMA: Complement A (1's complement)</li>
+                        <li>INR A: Increment A (2's complement)</li>
+                        <li>INX H: Point to result</li>
+                        <li>MOV M, A: Store result</li>
+                        <li>HLT: Halt</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>2's complement = 1's complement + 1</li>
+                        <li>CMA inverts all bits</li>
+                        <li>INR adds 1</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 3e -->
+            <div class="practical" id="practical-3e">
+                <h2>Practical 3e: 1's Complement</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-3e')">Toggle</button>
+                <div class="practical-content" id="content-3e">
+                    <p><strong>📌 Problem Statement:</strong> Find 1's complement of a number stored in memory location
+                        2000H, store the result in 2001H.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LXI H, 2000H
+MOV A, M
+CMA
+INX H
+MOV M, A
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Memory locations: 2000H = 05H</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>05H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>2001H = FAH</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>FAH</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LXI H, 2000H: Load HL with 2000H</li>
+                        <li>MOV A, M: Load number into A</li>
+                        <li>CMA: Complement A</li>
+                        <li>INX H: Point to result</li>
+                        <li>MOV M, A: Store result</li>
+                        <li>HLT: Halt</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>1's complement inverts all bits</li>
+                        <li>CMA instruction used</li>
+                        <li>No addition of 1</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 4a -->
+            <div class="practical" id="practical-4a">
+                <h2>Practical 4a: Block Transfer</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-4a')">Toggle</button>
+                <div class="practical-content" id="content-4a">
+                    <p><strong>📌 Problem Statement:</strong> Transfer a block of 5 bytes from memory locations starting
+                        at 2000H to locations starting at 3000H.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LXI H, 2000H
+LXI D, 3000H
+MVI C, 05H
+LOOP: MOV A, M
+STAX D
+INX H
+INX D
+DCR C
+JNZ LOOP
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Memory locations: 2000H-2004H with data</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>01H</td>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>02H</td>
+                        </tr>
+                        <tr>
+                            <td>2002H</td>
+                            <td>03H</td>
+                        </tr>
+                        <tr>
+                            <td>2003H</td>
+                            <td>04H</td>
+                        </tr>
+                        <tr>
+                            <td>2004H</td>
+                            <td>05H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>3000H-3004H with same data</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>3000H</td>
+                            <td>01H</td>
+                        </tr>
+                        <tr>
+                            <td>3001H</td>
+                            <td>02H</td>
+                        </tr>
+                        <tr>
+                            <td>3002H</td>
+                            <td>03H</td>
+                        </tr>
+                        <tr>
+                            <td>3003H</td>
+                            <td>04H</td>
+                        </tr>
+                        <tr>
+                            <td>3004H</td>
+                            <td>05H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LXI H, 2000H: Source pointer</li>
+                        <li>LXI D, 3000H: Destination pointer</li>
+                        <li>MVI C, 05H: Counter</li>
+                        <li>LOOP: MOV A, M: Load from source</li>
+                        <li>STAX D: Store to destination</li>
+                        <li>INX H, INX D: Increment pointers</li>
+                        <li>DCR C: Decrement counter</li>
+                        <li>JNZ LOOP: Repeat</li>
+                        <li>HLT: Halt</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>Block transfer uses loop with counter</li>
+                        <li>HL for source, DE for destination</li>
+                        <li>STAX D stores A to memory pointed by DE</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 4b -->
+            <div class="practical" id="practical-4b">
+                <h2>Practical 4b: Block Exchange</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-4b')">Toggle</button>
+                <div class="practical-content" id="content-4b">
+                    <p><strong>📌 Problem Statement:</strong> Exchange a block of 5 bytes between memory locations
+                        starting at 2000H and 3000H.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LXI H, 2000H
+LXI D, 3000H
+MVI C, 05H
+LOOP: MOV A, M
+LDAX D
+MOV B, A
+MOV A, M
+STAX D
+MOV A, B
+MOV M, A
+INX H
+INX D
+DCR C
+JNZ LOOP
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Blocks at 2000H and 3000H</li>
+                    </ul>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>Load pointers</li>
+                        <li>Use temp register B for swap</li>
+                        <li>Loop for each byte</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>Exchange requires temporary storage</li>
+                        <li>LDAX D loads from DE</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 5 -->
+            <div class="practical" id="practical-5">
+                <h2>Practical 5: Find Largest in Array</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-5')">Toggle</button>
+                <div class="practical-content" id="content-5">
+                    <p><strong>📌 Problem Statement:</strong> Find the largest number in an array of 5 bytes starting at
+                        2001H, store result at 3000H. 2000H has count.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LXI H, 2000H
+MOV B, M
+MOV A, M
+DCR B
+LOOP: INX H
+CMP M
+JNC SKIP
+MOV A, M
+SKIP: DCR B
+JNZ LOOP
+STA 3000H
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>2000H = 05H, array at 2001H-2005H</li>
+                    </ul>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>3000H = largest value</li>
+                    </ul>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>Load count and assume first is largest</li>
+                        <li>Compare with each element</li>
+                        <li>Update if larger</li>
+                        <li>Store result</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>Linear search for maximum</li>
+                        <li>JNC skips if no carry (A >= M)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 6 -->
+            <div class="practical" id="practical-6">
+                <h2>Practical 6: Check Sign of Number</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-6')">Toggle</button>
+                <div class="practical-content" id="content-6">
+                    <p><strong>📌 Problem Statement:</strong> Check if the number in register B is zero, positive, or
+                        negative, and set A to 00H (zero), 11H (positive), or 22H (negative).</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>MOV A, B
+ORA A
+JZ ZERO
+JP POSITIVE
+MVI A, 22H
+JMP END
+POSITIVE: MVI A, 11H
+JMP END
+ZERO: MVI A, 00H
+END: HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Registers used: A, B</li>
+                        <li>Initial values: B = 05H (positive)</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location/Register</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>B</td>
+                            <td>05H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Final register values: A = 11H, B = 05H</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location/Register</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>A</td>
+                            <td>11H</td>
+                        </tr>
+                        <tr>
+                            <td>B</td>
+                            <td>05H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>MOV A, B: Copy B to A</li>
+                        <li>ORA A: OR A with itself to set flags</li>
+                        <li>JZ ZERO: Jump if zero</li>
+                        <li>JP POSITIVE: Jump if positive</li>
+                        <li>MVI A, 22H: Set A for negative</li>
+                        <li>JMP END: Jump to end</li>
+                        <li>POSITIVE: MVI A, 11H: Set A for positive</li>
+                        <li>JMP END</li>
+                        <li>ZERO: MVI A, 00H: Set A for zero</li>
+                        <li>END: HLT</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>ORA A sets sign and zero flags without changing A</li>
+                        <li>JP jumps if sign flag is reset (positive)</li>
+                        <li>JZ jumps if zero flag is set</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 7a -->
+            <div class="practical" id="practical-7a">
+                <h2>Practical 7a: Sum of First N Numbers</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-7a')">Toggle</button>
+                <div class="practical-content" id="content-7a">
+                    <p><strong>📌 Problem Statement:</strong> Calculate the sum of first 10 natural numbers.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>MVI B, 0AH
+MVI A, 00H
+LOOP: ADD B
+DCR B
+JNZ LOOP
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Registers used: A, B</li>
+                        <li>Initial values: B = 0AH</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location/Register</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>B</td>
+                            <td>0AH</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Final register values: A = 37H, B = 00H</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location/Register</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>A</td>
+                            <td>37H</td>
+                        </tr>
+                        <tr>
+                            <td>B</td>
+                            <td>00H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>MVI B, 0AH: Load B with 10</li>
+                        <li>MVI A, 00H: Initialize A to 0</li>
+                        <li>LOOP: ADD B: Add B to A</li>
+                        <li>DCR B: Decrement B</li>
+                        <li>JNZ LOOP: Repeat if B != 0</li>
+                        <li>HLT: Halt</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>Loop adds decreasing values to accumulator</li>
+                        <li>DCR decrements register</li>
+                        <li>JNZ jumps if not zero</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 7b -->
+            <div class="practical" id="practical-7b">
+                <h2>Practical 7b: Sum of Array</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-7b')">Toggle</button>
+                <div class="practical-content" id="content-7b">
+                    <p><strong>📌 Problem Statement:</strong> Calculate the sum of 10 bytes starting at 2000H, store the
+                        result at 2010H.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LXI H, 2000H
+MVI C, 0AH
+MVI A, 00H
+LOOP: ADD M
+INX H
+DCR C
+JNZ LOOP
+STA 2010H
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Memory locations: 2000H-2009H with data</li>
+                        <li>Initial values: e.g., 01H, 02H, ..., 0AH at 2000H-2009H</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>01H</td>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>02H</td>
+                        </tr>
+                        <tr>
+                            <td>...</td>
+                            <td>...</td>
+                        </tr>
+                        <tr>
+                            <td>2009H</td>
+                            <td>0AH</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Final memory values: 2010H = 37H</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2010H</td>
+                            <td>37H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LXI H, 2000H: Load HL with 2000H</li>
+                        <li>MVI C, 0AH: Counter = 10</li>
+                        <li>MVI A, 00H: Initialize sum to 0</li>
+                        <li>LOOP: ADD M: Add current memory to A</li>
+                        <li>INX H: Point to next</li>
+                        <li>DCR C: Decrement counter</li>
+                        <li>JNZ LOOP: Repeat if C != 0</li>
+                        <li>STA 2010H: Store sum</li>
+                        <li>HLT: Halt</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>Loop sums array elements</li>
+                        <li>INX increments HL pointer</li>
+                        <li>DCR and JNZ for loop control</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 7c -->
+            <div class="practical" id="practical-7c">
+                <h2>Practical 7c: Sum with Carry Check</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-7c')">Toggle</button>
+                <div class="practical-content" id="content-7c">
+                    <p><strong>📌 Problem Statement:</strong> Sum 10 bytes starting at 2000H, if carry occurs during
+                        addition, store FFH at 2080H and halt, else store sum at 2080H.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LXI H, 2000H
+MVI C, 0AH
+MVI A, 00H
+LOOP: ADD M
+JNC NEXT
+MVI A, FFH
+STA 2080H
+HLT
+NEXT: INX H
+DCR C
+JNZ LOOP
+STA 2080H
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Memory locations: 2000H-2009H with data causing carry, e.g., 80H each</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>80H</td>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>80H</td>
+                        </tr>
+                        <tr>
+                            <td>...</td>
+                            <td>...</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Final memory values: 2080H = FFH (carry occurred)</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2080H</td>
+                            <td>FFH</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LXI H, 2000H: Load HL with 2000H</li>
+                        <li>MVI C, 0AH: Counter = 10</li>
+                        <li>MVI A, 00H: Initialize sum to 0</li>
+                        <li>LOOP: ADD M: Add memory to A</li>
+                        <li>JNC NEXT: If no carry, continue</li>
+                        <li>MVI A, FFH: Set A to FFH</li>
+                        <li>STA 2080H: Store FFH</li>
+                        <li>HLT: Halt</li>
+                        <li>NEXT: INX H: Next memory</li>
+                        <li>DCR C: Decrement counter</li>
+                        <li>JNZ LOOP: Repeat</li>
+                        <li>STA 2080H: Store sum if no carry</li>
+                        <li>HLT</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>JNC jumps if carry flag is reset</li>
+                        <li>Checks for overflow in sum</li>
+                        <li>Halts on carry to indicate error</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 8a -->
+            <div class="practical" id="practical-8a">
+                <h2>Practical 8a: 1's Complement</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-8a')">Toggle</button>
+                <div class="practical-content" id="content-8a">
+                    <p><strong>📌 Problem Statement:</strong> Find the 1's complement of the number stored at 2000H and
+                        store the result at 2001H.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LDA 2000H
+CMA
+STA 2001H
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Memory locations: 2000H = 05H</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>05H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Final memory values: 2001H = FAH</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>FAH</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LDA 2000H: Load A with [2000H]</li>
+                        <li>CMA: Complement A</li>
+                        <li>STA 2001H: Store A to 2001H</li>
+                        <li>HLT: Halt</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>CMA inverts all bits of accumulator</li>
+                        <li>LDA loads direct address to A</li>
+                        <li>STA stores A to direct address</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 8b -->
+            <div class="practical" id="practical-8b">
+                <h2>Practical 8b: 2's Complement</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-8b')">Toggle</button>
+                <div class="practical-content" id="content-8b">
+                    <p><strong>📌 Problem Statement:</strong> Find the 2's complement of the number stored at A000H and
+                        store the result at B000H.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LDA A000H
+CMA
+ADI 01H
+STA B000H
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Memory locations: A000H = 05H</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>A000H</td>
+                            <td>05H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Final memory values: B000H = FBH</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>B000H</td>
+                            <td>FBH</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LDA A000H: Load A with [A000H]</li>
+                        <li>CMA: Complement A (1's complement)</li>
+                        <li>ADI 01H: Add 1 (2's complement)</li>
+                        <li>STA B000H: Store A to B000H</li>
+                        <li>HLT: Halt</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>2's complement = 1's complement + 1</li>
+                        <li>ADI adds immediate value to accumulator</li>
+                        <li>Used for negative representation</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 8c -->
+            <div class="practical" id="practical-8c">
+                <h2>Practical 8c: 2's Complement Block</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-8c')">Toggle</button>
+                <div class="practical-content" id="content-8c">
+                    <p><strong>📌 Problem Statement:</strong> Find the 2's complement of 5 bytes starting at 6001H and
+                        store them at 9001H.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LXI H, 6001H
+LXI D, 9001H
+MVI C, 05H
+LOOP: MOV A, M
+CMA
+ADI 01H
+STAX D
+INX H
+INX D
+DCR C
+JNZ LOOP
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Memory 6001H..6005H contains 01H, 02H, 03H, 04H, 05H.</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>6001H</td>
+                            <td>01H</td>
+                        </tr>
+                        <tr>
+                            <td>6002H</td>
+                            <td>02H</td>
+                        </tr>
+                        <tr>
+                            <td>6003H</td>
+                            <td>03H</td>
+                        </tr>
+                        <tr>
+                            <td>6004H</td>
+                            <td>04H</td>
+                        </tr>
+                        <tr>
+                            <td>6005H</td>
+                            <td>05H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Final memory values: 9001H..9005H = FEH, FDH, FCH, FBH, FAH.</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>9001H</td>
+                            <td>FEH</td>
+                        </tr>
+                        <tr>
+                            <td>9002H</td>
+                            <td>FDH</td>
+                        </tr>
+                        <tr>
+                            <td>9003H</td>
+                            <td>FCH</td>
+                        </tr>
+                        <tr>
+                            <td>9004H</td>
+                            <td>FBH</td>
+                        </tr>
+                        <tr>
+                            <td>9005H</td>
+                            <td>FAH</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LXI H, 6001H: Set source pointer to 6001H.</li>
+                        <li>LXI D, 9001H: Set destination pointer to 9001H.</li>
+                        <li>MVI C, 05H: Set counter for 5 bytes.</li>
+                        <li>LOOP: MOV A, M: Load source byte into A.</li>
+                        <li>CMA: Complement A.</li>
+                        <li>ADI 01H: Add 1 to compute 2's complement.</li>
+                        <li>STAX D: Store the result at destination address in DE.</li>
+                        <li>INX H / INX D: Move source and destination pointers forward.</li>
+                        <li>DCR C / JNZ LOOP: Repeat until all bytes are processed.</li>
+                        <li>HLT: Halt the program.</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>Uses CMA and ADI to compute 2's complement.</li>
+                        <li>STAX stores data using the DE pointer.</li>
+                        <li>Processes a block of bytes using a loop.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 9a -->
+            <div class="practical" id="practical-9a">
+                <h2>Practical 9a: Compare Two Numbers</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-9a')">Toggle</button>
+                <div class="practical-content" id="content-9a">
+                    <p><strong>📌 Problem Statement:</strong> Compare values at 2000H and 2001H and store the larger
+                        value at 2002H.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LDA 2000H
+MOV B, A
+LDA 2001H
+CMP B
+JC NEXT
+MOV A, B
+NEXT: STA 2002H
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Memory locations: 2000H = 05H, 2001H = 09H</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>05H</td>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>09H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Final memory values: 2002H = 09H</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2002H</td>
+                            <td>09H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LDA 2000H: Load A with value from 2000H.</li>
+                        <li>MOV B, A: Store the first value in B.</li>
+                        <li>LDA 2001H: Load A with value from 2001H.</li>
+                        <li>CMP B: Compare A with B.</li>
+                        <li>JC NEXT: If A < B, keep B as larger value.</li>
+                        <li>MOV A, B: Otherwise load B into A.</li>
+                        <li>NEXT: STA 2002H: Store the larger value at 2002H.</li>
+                        <li>HLT: Halt the program.</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>CMP compares A with B using flags.</li>
+                        <li>JC jumps if carry is set meaning A < B.</li>
+                        <li>STA stores the result back to memory.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 9b -->
+            <div class="practical" id="practical-9b">
+                <h2>Practical 9b: Find Maximum in Array</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-9b')">Toggle</button>
+                <div class="practical-content" id="content-9b">
+                    <p><strong>📌 Problem Statement:</strong> Find the largest value in 10 bytes starting at 2000H and
+                        store it at 2010H.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LXI H, 2000H
+MOV A, M
+MVI C, 09H
+LOOP: INX H
+CMP M
+JNC NEXT
+MOV A, M
+NEXT: DCR C
+JNZ LOOP
+STA 2010H
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Memory 2000H..2009H contains 03H, 07H, 01H, 09H, 05H, 02H, 08H, 04H, 06H, 00H.</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>03H</td>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>07H</td>
+                        </tr>
+                        <tr>
+                            <td>2002H</td>
+                            <td>01H</td>
+                        </tr>
+                        <tr>
+                            <td>2003H</td>
+                            <td>09H</td>
+                        </tr>
+                        <tr>
+                            <td>2004H</td>
+                            <td>05H</td>
+                        </tr>
+                        <tr>
+                            <td>2005H</td>
+                            <td>02H</td>
+                        </tr>
+                        <tr>
+                            <td>2006H</td>
+                            <td>08H</td>
+                        </tr>
+                        <tr>
+                            <td>2007H</td>
+                            <td>04H</td>
+                        </tr>
+                        <tr>
+                            <td>2008H</td>
+                            <td>06H</td>
+                        </tr>
+                        <tr>
+                            <td>2009H</td>
+                            <td>00H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Final memory values: 2010H = 09H</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2010H</td>
+                            <td>09H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LXI H, 2000H: Point HL to the first array element.</li>
+                        <li>MOV A, M: Load the first element into A.</li>
+                        <li>MVI C, 09H: Set the loop count for remaining elements.</li>
+                        <li>LOOP: INX H: Advance to next element.</li>
+                        <li>CMP M: Compare current max in A with new element.</li>
+                        <li>JNC NEXT: If A >= M, keep A unchanged.</li>
+                        <li>MOV A, M: Otherwise update A with the new larger value.</li>
+                        <li>NEXT: DCR C / JNZ LOOP: Repeat for all elements.</li>
+                        <li>STA 2010H: Store the maximum value.</li>
+                        <li>HLT: Halt the program.</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>Uses CMP and JNC to compare values.</li>
+                        <li>Updates A only when a larger value is found.</li>
+                        <li>Stores the final maximum at 2010H.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 9c -->
+            <div class="practical" id="practical-9c">
+                <h2>Practical 9c: Find Minimum in Array</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-9c')">Toggle</button>
+                <div class="practical-content" id="content-9c">
+                    <p><strong>📌 Problem Statement:</strong> Find the smallest value in 10 bytes starting at 2000H and
+                        store it at 2010H.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LXI H, 2000H
+MOV A, M
+MVI C, 09H
+LOOP: INX H
+CMP M
+JC NEXT
+MOV A, M
+NEXT: DCR C
+JNZ LOOP
+STA 2010H
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Memory 2000H..2009H contains 03H, 07H, 01H, 09H, 05H, 02H, 08H, 04H, 06H, 0AH.</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>03H</td>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>07H</td>
+                        </tr>
+                        <tr>
+                            <td>2002H</td>
+                            <td>01H</td>
+                        </tr>
+                        <tr>
+                            <td>2003H</td>
+                            <td>09H</td>
+                        </tr>
+                        <tr>
+                            <td>2004H</td>
+                            <td>05H</td>
+                        </tr>
+                        <tr>
+                            <td>2005H</td>
+                            <td>02H</td>
+                        </tr>
+                        <tr>
+                            <td>2006H</td>
+                            <td>08H</td>
+                        </tr>
+                        <tr>
+                            <td>2007H</td>
+                            <td>04H</td>
+                        </tr>
+                        <tr>
+                            <td>2008H</td>
+                            <td>06H</td>
+                        </tr>
+                        <tr>
+                            <td>2009H</td>
+                            <td>0AH</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Final memory values: 2010H = 01H</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2010H</td>
+                            <td>01H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LXI H, 2000H: Load HL to the first array element.</li>
+                        <li>MOV A, M: Store the first element in A.</li>
+                        <li>MVI C, 09H: Set loop count for the next 9 elements.</li>
+                        <li>LOOP: INX H: Advance to next element.</li>
+                        <li>CMP M: Compare current minimum in A with the new element.</li>
+                        <li>JC NEXT: If A < M, keep A unchanged.</li>
+                        <li>MOV A, M: Otherwise update A with the smaller value.</li>
+                        <li>NEXT: DCR C / JNZ LOOP: Continue through all elements.</li>
+                        <li>STA 2010H: Store the minimum value.</li>
+                        <li>HLT: Halt the program.</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>Uses CMP and JC to compare values and find the smaller one.</li>
+                        <li>Updates A only when the current element is smaller.</li>
+                        <li>Stores the final minimum at 2010H.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 10 -->
+            <div class="practical" id="practical-10">
+                <h2>Practical 10: Count Set Bits</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-10')">Toggle</button>
+                <div class="practical-content" id="content-10">
+                    <p><strong>📌 Problem Statement:</strong> Count the number of 1 bits in register D and store the
+                        count in B.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>MVI C, 08H
+MVI B, 00H
+LOOP: MOV A, D
+ANI 01H
+JZ SKIP
+INR B
+SKIP: MOV A, D
+RRC
+MOV D, A
+DCR C
+JNZ LOOP
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Register D = 0FH (00001111B)</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Register</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>D</td>
+                            <td>0FH</td>
+                        </tr>
+                        <tr>
+                            <td>B</td>
+                            <td>00H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Register B = 04H, D = 0FH</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Register</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>B</td>
+                            <td>04H</td>
+                        </tr>
+                        <tr>
+                            <td>D</td>
+                            <td>0FH</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>MVI C, 08H: Set bit counter to 8.</li>
+                        <li>MVI B, 00H: Initialize count of ones to 0.</li>
+                        <li>LOOP: MOV A, D: Copy D to A.</li>
+                        <li>ANI 01H: Check the least significant bit.</li>
+                        <li>JZ SKIP: If bit is 0, skip increment.</li>
+                        <li>INR B: Increment count if bit is 1.</li>
+                        <li>SKIP: MOV A, D; RRC: Rotate D right through carry.</li>
+                        <li>MOV D, A: Store rotated value back to D.</li>
+                        <li>DCR C / JNZ LOOP: Repeat for all 8 bits.</li>
+                        <li>HLT: Halt the program.</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>ANI 01H tests the least significant bit.</li>
+                        <li>RRC rotates bits to examine each bit in turn.</li>
+                        <li>One bits are counted in register B.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 11 -->
+            <div class="practical" id="practical-11">
+                <h2>Practical 11: Count Carry in Cumulative Addition</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-11')">Toggle</button>
+                <div class="practical-content" id="content-11">
+                    <p><strong>📌 Problem Statement:</strong> Add numbers from memory starting at 2050H until 00H is
+                        found, count carry operations, and store results.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LXI H, 2050H
+MVI B, 00H
+MVI C, 00H
+LOOP: MOV A, M
+CPI 00H
+JZ END
+ADD C
+MOV C, A
+JNC NEXT
+INR B
+NEXT: INX H
+JMP LOOP
+END: MOV A, C
+STA 2070H
+MOV A, B
+STA 2071H
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Memory 2050H..2053H contains 80H, 90H, 20H, 00H.</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2050H</td>
+                            <td>80H</td>
+                        </tr>
+                        <tr>
+                            <td>2051H</td>
+                            <td>90H</td>
+                        </tr>
+                        <tr>
+                            <td>2052H</td>
+                            <td>20H</td>
+                        </tr>
+                        <tr>
+                            <td>2053H</td>
+                            <td>00H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Final memory values: 2070H = 30H (sum low byte), 2071H = 01H (carry count).</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2070H</td>
+                            <td>30H</td>
+                        </tr>
+                        <tr>
+                            <td>2071H</td>
+                            <td>01H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LXI H, 2050H: Point HL to input memory.</li>
+                        <li>MVI B, 00H: Initialize carry count.</li>
+                        <li>MVI C, 00H: Initialize cumulative sum.</li>
+                        <li>LOOP: MOV A, M: Load current value.</li>
+                        <li>CPI 00H: Check for terminator.</li>
+                        <li>JZ END: If zero, stop adding.</li>
+                        <li>ADD C: Add previous sum to current value.</li>
+                        <li>MOV C, A: Store new sum in C.</li>
+                        <li>JNC NEXT: If no carry, skip increment.</li>
+                        <li>INR B: Increment carry counter.</li>
+                        <li>NEXT: INX H / JMP LOOP: Move to next memory and repeat.</li>
+                        <li>END: Store sum and carry count into memory.</li>
+                        <li>HLT: Halt the program.</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>Cumulative addition stores the intermediate sum in C.</li>
+                        <li>JNC checks if carry flag is reset after ADD.</li>
+                        <li>Carry count is stored separately in B.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 12a -->
+            <div class="practical" id="practical-12a">
+                <h2>Practical 12a: Multiply Two Numbers</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-12a')">Toggle</button>
+                <div class="practical-content" id="content-12a">
+                    <p><strong>📌 Problem Statement:</strong> Multiply two numbers stored at 3040H and 3041H, and store
+                        the result at 3042H and 3043H.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LDA 3040H
+MOV B, A
+LDA 3041H
+MOV C, A
+MVI A, 00H
+LOOP: ADD B
+DCR C
+JNZ LOOP
+STA 3042H
+MVI A, 00H
+STA 3043H
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Memory 3040H = 05H, 3041H = 03H</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>3040H</td>
+                            <td>05H</td>
+                        </tr>
+                        <tr>
+                            <td>3041H</td>
+                            <td>03H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Final memory values: 3042H = 0FH, 3043H = 00H</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>3042H</td>
+                            <td>0FH</td>
+                        </tr>
+                        <tr>
+                            <td>3043H</td>
+                            <td>00H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LDA 3040H: Load multiplicand into A.</li>
+                        <li>MOV B, A: Store multiplicand in B.</li>
+                        <li>LDA 3041H: Load multiplier into A.</li>
+                        <li>MOV C, A: Store multiplier in C.</li>
+                        <li>MVI A, 00H: Clear A to accumulate the product.</li>
+                        <li>LOOP: ADD B: Add multiplicand to A.</li>
+                        <li>DCR C: Decrement multiplier count.</li>
+                        <li>JNZ LOOP: Repeat until multiplier reaches zero.</li>
+                        <li>STA 3042H: Store product low byte.</li>
+                        <li>MVI A, 00H / STA 3043H: Store high byte as 00H.</li>
+                        <li>HLT: Halt the program.</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>Repeated addition implements multiplication.</li>
+                        <li>Uses register B as multiplicand and C as counter.</li>
+                        <li>Result low byte is stored and high byte is cleared.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 12b -->
+            <div class="practical" id="practical-12b">
+                <h2>Practical 12b: Divide Using Repeated Subtraction</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-12b')">Toggle</button>
+                <div class="practical-content" id="content-12b">
+                    <p><strong>📌 Problem Statement:</strong> Divide value in B by value in C using repeated subtraction
+                        and store quotient in D.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>MOV A, B
+MVI D, 00H
+LOOP: CMP C
+JC END
+SUB C
+INR D
+JMP LOOP
+END: HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Register values: B = 14H, C = 05H</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Register</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>B</td>
+                            <td>14H</td>
+                        </tr>
+                        <tr>
+                            <td>C</td>
+                            <td>05H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Final register values: D = 02H, A = 04H (remainder).</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Register</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>D</td>
+                            <td>02H</td>
+                        </tr>
+                        <tr>
+                            <td>A</td>
+                            <td>04H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>MOV A, B: Copy dividend into A.</li>
+                        <li>MVI D, 00H: Initialize quotient to 0.</li>
+                        <li>LOOP: CMP C: Compare A with divisor.</li>
+                        <li>JC END: If A < C, finish.</li>
+                        <li>SUB C: Subtract divisor from A.</li>
+                        <li>INR D: Increment quotient.</li>
+                        <li>JMP LOOP: Repeat subtraction.</li>
+                        <li>END: HLT to stop program.</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>Uses repeated subtraction to compute quotient.</li>
+                        <li>INR D counts how many times divisor fits.</li>
+                        <li>A contains the remainder after division.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 13a -->
+            <div class="practical" id="practical-13a">
+                <h2>Practical 13a: Block Move Forward</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-13a')">Toggle</button>
+                <div class="practical-content" id="content-13a">
+                    <p><strong>📌 Problem Statement:</strong> Copy 10 bytes from 2050H to 3050H.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LXI H, 2050H
+LXI D, 3050H
+MVI C, 0AH
+LOOP: MOV A, M
+STAX D
+INX H
+INX D
+DCR C
+JNZ LOOP
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Memory 2050H..2059H contains 01H, 02H, 03H, 04H, 05H, 06H, 07H, 08H, 09H, 0AH.</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2050H</td>
+                            <td>01H</td>
+                        </tr>
+                        <tr>
+                            <td>2051H</td>
+                            <td>02H</td>
+                        </tr>
+                        <tr>
+                            <td>2052H</td>
+                            <td>03H</td>
+                        </tr>
+                        <tr>
+                            <td>2053H</td>
+                            <td>04H</td>
+                        </tr>
+                        <tr>
+                            <td>2054H</td>
+                            <td>05H</td>
+                        </tr>
+                        <tr>
+                            <td>2055H</td>
+                            <td>06H</td>
+                        </tr>
+                        <tr>
+                            <td>2056H</td>
+                            <td>07H</td>
+                        </tr>
+                        <tr>
+                            <td>2057H</td>
+                            <td>08H</td>
+                        </tr>
+                        <tr>
+                            <td>2058H</td>
+                            <td>09H</td>
+                        </tr>
+                        <tr>
+                            <td>2059H</td>
+                            <td>0AH</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Memory 3050H..3059H contains the copied bytes 01H..0AH.</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>3050H</td>
+                            <td>01H</td>
+                        </tr>
+                        <tr>
+                            <td>3051H</td>
+                            <td>02H</td>
+                        </tr>
+                        <tr>
+                            <td>3052H</td>
+                            <td>03H</td>
+                        </tr>
+                        <tr>
+                            <td>3053H</td>
+                            <td>04H</td>
+                        </tr>
+                        <tr>
+                            <td>3054H</td>
+                            <td>05H</td>
+                        </tr>
+                        <tr>
+                            <td>3055H</td>
+                            <td>06H</td>
+                        </tr>
+                        <tr>
+                            <td>3056H</td>
+                            <td>07H</td>
+                        </tr>
+                        <tr>
+                            <td>3057H</td>
+                            <td>08H</td>
+                        </tr>
+                        <tr>
+                            <td>3058H</td>
+                            <td>09H</td>
+                        </tr>
+                        <tr>
+                            <td>3059H</td>
+                            <td>0AH</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LXI H, 2050H: Set source pointer to 2050H.</li>
+                        <li>LXI D, 3050H: Set destination pointer to 3050H.</li>
+                        <li>MVI C, 0AH: Set counter to 10 bytes.</li>
+                        <li>LOOP: MOV A, M: Read source byte into A.</li>
+                        <li>STAX D: Store A at destination address in D.</li>
+                        <li>INX H / INX D: Move source and destination pointers forward.</li>
+                        <li>DCR C / JNZ LOOP: Repeat until all 10 bytes are copied.</li>
+                        <li>HLT: Stop program.</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>Uses register pair HL for source and DE for destination.</li>
+                        <li>STAX D stores accumulator at address in DE.</li>
+                        <li>INX increments the pointer by one byte.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 13b -->
+            <div class="practical" id="practical-13b">
+                <h2>Practical 13b: Block Move Reverse</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-13b')">Toggle</button>
+                <div class="practical-content" id="content-13b">
+                    <p><strong>📌 Problem Statement:</strong> Copy 6 bytes from 2055H to 2085H while decrementing
+                        destination.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LXI H, 2055H
+LXI D, 2085H
+MVI C, 06H
+LOOP: MOV A, M
+STAX D
+INX H
+DCX D
+DCR C
+JNZ LOOP
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Memory 2055H..205A contains 31H, 32H, 33H, 34H, 35H, 36H.</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2055H</td>
+                            <td>31H</td>
+                        </tr>
+                        <tr>
+                            <td>2056H</td>
+                            <td>32H</td>
+                        </tr>
+                        <tr>
+                            <td>2057H</td>
+                            <td>33H</td>
+                        </tr>
+                        <tr>
+                            <td>2058H</td>
+                            <td>34H</td>
+                        </tr>
+                        <tr>
+                            <td>2059H</td>
+                            <td>35H</td>
+                        </tr>
+                        <tr>
+                            <td>205AH</td>
+                            <td>36H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Memory 2085H..2080H contains 31H, 32H, 33H, 34H, 35H, 36H.</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2085H</td>
+                            <td>31H</td>
+                        </tr>
+                        <tr>
+                            <td>2084H</td>
+                            <td>32H</td>
+                        </tr>
+                        <tr>
+                            <td>2083H</td>
+                            <td>33H</td>
+                        </tr>
+                        <tr>
+                            <td>2082H</td>
+                            <td>34H</td>
+                        </tr>
+                        <tr>
+                            <td>2081H</td>
+                            <td>35H</td>
+                        </tr>
+                        <tr>
+                            <td>2080H</td>
+                            <td>36H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LXI H, 2055H: Load source pointer.</li>
+                        <li>LXI D, 2085H: Load destination pointer at high end.</li>
+                        <li>MVI C, 06H: Set counter for 6 bytes.</li>
+                        <li>LOOP: MOV A, M: Read current source byte.</li>
+                        <li>STAX D: Store it at destination address in DE.</li>
+                        <li>INX H: Advance source pointer upward.</li>
+                        <li>DCX D: Move destination pointer downward.</li>
+                        <li>DCR C / JNZ LOOP: Repeat until all bytes are moved.</li>
+                        <li>HLT: Halt the program.</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>DE is used as a backward-moving destination pointer.</li>
+                        <li>DCX decrements the destination address.</li>
+                        <li>Useful for reverse-order block transfer.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 14 -->
+            <div class="practical" id="practical-14">
+                <h2>Practical 14: Bubble Sort</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-14')">Toggle</button>
+                <div class="practical-content" id="content-14">
+                    <p><strong>📌 Problem Statement:</strong> Sort 10 numbers in memory 2000H..2009H in descending
+                        order.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LXI H, 2000H
+MVI C, 09H
+OUTER: LXI H, 2000H
+MOV B, C
+INNER: MOV A, M
+INX H
+CMP M
+JNC SKIP
+MOV D, M
+MOV M, A
+DCX H
+MOV M, D
+INX H
+SKIP: DCR B
+JNZ INNER
+DCR C
+JNZ OUTER
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Memory 2000H..2009H contains 01H, 05H, 0AH, 02H, 09H, 03H, 08H, 04H, 07H, 06H.</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>01H</td>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>05H</td>
+                        </tr>
+                        <tr>
+                            <td>2002H</td>
+                            <td>0AH</td>
+                        </tr>
+                        <tr>
+                            <td>2003H</td>
+                            <td>02H</td>
+                        </tr>
+                        <tr>
+                            <td>2004H</td>
+                            <td>09H</td>
+                        </tr>
+                        <tr>
+                            <td>2005H</td>
+                            <td>03H</td>
+                        </tr>
+                        <tr>
+                            <td>2006H</td>
+                            <td>08H</td>
+                        </tr>
+                        <tr>
+                            <td>2007H</td>
+                            <td>04H</td>
+                        </tr>
+                        <tr>
+                            <td>2008H</td>
+                            <td>07H</td>
+                        </tr>
+                        <tr>
+                            <td>2009H</td>
+                            <td>06H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Memory 2000H..2009H sorted descending: 0AH, 09H, 08H, 07H, 06H, 05H, 04H, 03H, 02H, 01H.
+                        </li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>0AH</td>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>09H</td>
+                        </tr>
+                        <tr>
+                            <td>2002H</td>
+                            <td>08H</td>
+                        </tr>
+                        <tr>
+                            <td>2003H</td>
+                            <td>07H</td>
+                        </tr>
+                        <tr>
+                            <td>2004H</td>
+                            <td>06H</td>
+                        </tr>
+                        <tr>
+                            <td>2005H</td>
+                            <td>05H</td>
+                        </tr>
+                        <tr>
+                            <td>2006H</td>
+                            <td>04H</td>
+                        </tr>
+                        <tr>
+                            <td>2007H</td>
+                            <td>03H</td>
+                        </tr>
+                        <tr>
+                            <td>2008H</td>
+                            <td>02H</td>
+                        </tr>
+                        <tr>
+                            <td>2009H</td>
+                            <td>01H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LXI H, 2000H / MVI C, 09H: Set array pointer and pass count.</li>
+                        <li>OUTER: LXI H, 2000H resets pointer for each pass.</li>
+                        <li>MOV B, C: Inner loop count for adjacent comparisons.</li>
+                        <li>INNER: Load current byte and compare with next byte.</li>
+                        <li>JNC SKIP: If current >= next, no swap needed.</li>
+                        <li>Swap values when current < next to move larger values left.</li>
+                        <li>DCR B / JNZ INNER: Continue inner loop.</li>
+                        <li>DCR C / JNZ OUTER: Repeat passes until sorted.</li>
+                        <li>HLT: Halt after sorting.</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>Uses nested loops to compare and swap adjacent values.</li>
+                        <li>JNC skips swap when current value is larger or equal.</li>
+                        <li>Produces descending order in memory.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 15 -->
+            <div class="practical" id="practical-15">
+                <h2>Practical 15: Even Count and Odd Sum</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-15')">Toggle</button>
+                <div class="practical-content" id="content-15">
+                    <p><strong>📌 Problem Statement:</strong> Count even numbers and sum odd numbers from 10 bytes at
+                        2000H.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LXI H, 2000H
+MVI C, 0AH
+MVI B, 00H
+MVI D, 00H
+LOOP: MOV A, M
+ANI 01H
+JZ EVEN
+MOV A, D
+ADD M
+MOV D, A
+JMP NEXT
+EVEN: INR B
+NEXT: INX H
+DCR C
+JNZ LOOP
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Memory 2000H..2009H contains 01H, 02H, 03H, 04H, 05H, 06H, 07H, 08H, 09H, 0AH.</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>01H</td>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>02H</td>
+                        </tr>
+                        <tr>
+                            <td>2002H</td>
+                            <td>03H</td>
+                        </tr>
+                        <tr>
+                            <td>2003H</td>
+                            <td>04H</td>
+                        </tr>
+                        <tr>
+                            <td>2004H</td>
+                            <td>05H</td>
+                        </tr>
+                        <tr>
+                            <td>2005H</td>
+                            <td>06H</td>
+                        </tr>
+                        <tr>
+                            <td>2006H</td>
+                            <td>07H</td>
+                        </tr>
+                        <tr>
+                            <td>2007H</td>
+                            <td>08H</td>
+                        </tr>
+                        <tr>
+                            <td>2008H</td>
+                            <td>09H</td>
+                        </tr>
+                        <tr>
+                            <td>2009H</td>
+                            <td>0AH</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Register B = 05H (even count), Register D = 19H (sum of odd numbers).</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Register</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>B</td>
+                            <td>05H</td>
+                        </tr>
+                        <tr>
+                            <td>D</td>
+                            <td>19H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LXI H, 2000H: Point to the first number.</li>
+                        <li>MVI C, 0AH: Set loop count for 10 numbers.</li>
+                        <li>MVI B, 00H: Initialize even counter.</li>
+                        <li>MVI D, 00H: Initialize odd sum accumulator.</li>
+                        <li>ANI 01H: Check if number is even or odd.</li>
+                        <li>JZ EVEN: If even, increment B.</li>
+                        <li>If odd, add the number to D.</li>
+                        <li>INX H / DCR C / JNZ LOOP: Advance pointer and continue.</li>
+                        <li>HLT: Halt when all numbers are processed.</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>ANI 01H tests the least significant bit for odd/even.</li>
+                        <li>INR increments the even counter B.</li>
+                        <li>ADD accumulates odd values in D.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 16 -->
+            <div class="practical" id="practical-16">
+                <h2>Practical 16: Count Positive, Negative, Zero</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-16')">Toggle</button>
+                <div class="practical-content" id="content-16">
+                    <p><strong>📌 Problem Statement:</strong> Count positive, negative and zero values in 10 bytes
+                        starting at 3000H.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LXI H, 3000H
+MVI C, 0AH
+MVI B, 00H
+MVI D, 00H
+MVI E, 00H
+LOOP: MOV A, M
+ORA A
+JZ ZERO
+JP POS
+INR D
+JMP NEXT
+POS: INR B
+JMP NEXT
+ZERO: INR E
+NEXT: INX H
+DCR C
+JNZ LOOP
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Memory 3000H..3009H contains 05H, FFH, 00H, 0AH, FEH, 00H, 03H, F0H, 00H, 04H.</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>3000H</td>
+                            <td>05H</td>
+                        </tr>
+                        <tr>
+                            <td>3001H</td>
+                            <td>FFH</td>
+                        </tr>
+                        <tr>
+                            <td>3002H</td>
+                            <td>00H</td>
+                        </tr>
+                        <tr>
+                            <td>3003H</td>
+                            <td>0AH</td>
+                        </tr>
+                        <tr>
+                            <td>3004H</td>
+                            <td>FEH</td>
+                        </tr>
+                        <tr>
+                            <td>3005H</td>
+                            <td>00H</td>
+                        </tr>
+                        <tr>
+                            <td>3006H</td>
+                            <td>03H</td>
+                        </tr>
+                        <tr>
+                            <td>3007H</td>
+                            <td>F0H</td>
+                        </tr>
+                        <tr>
+                            <td>3008H</td>
+                            <td>00H</td>
+                        </tr>
+                        <tr>
+                            <td>3009H</td>
+                            <td>04H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Register B = 04H (positives), D = 03H (negatives), E = 03H (zeros).</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Register</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>B</td>
+                            <td>04H</td>
+                        </tr>
+                        <tr>
+                            <td>D</td>
+                            <td>03H</td>
+                        </tr>
+                        <tr>
+                            <td>E</td>
+                            <td>03H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LXI H, 3000H: Point to the first number.</li>
+                        <li>MVI C, 0AH: Set loop count for 10 values.</li>
+                        <li>ORA A: Set flags for zero and sign.</li>
+                        <li>JZ ZERO: If zero, increment E.</li>
+                        <li>JP POS: If positive, increment B.</li>
+                        <li>If negative, increment D.</li>
+                        <li>INX H / DCR C / JNZ LOOP: Move to next byte and continue.</li>
+                        <li>HLT: Halt after processing all values.</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>ORA A updates flags based on the current value.</li>
+                        <li>JP checks the sign flag for positive numbers.</li>
+                        <li>Separate counters store positive, negative and zero counts.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 17 -->
+            <div class="practical" id="practical-17">
+                <h2>Practical 17: 16-bit Addition</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-17')">Toggle</button>
+                <div class="practical-content" id="content-17">
+                    <p><strong>📌 Problem Statement:</strong> Add 16-bit register pairs BC and DE and save result in HL.
+                    </p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LXI H, 2000H
+MVI C, 23H
+MVI B, 01H
+MVI E, 12H
+MVI D, 00H
+MOV H, B
+MOV L, C
+MOV A, L
+ADD E
+MOV L, A
+MOV A, H
+ADC D
+MOV H, A
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Register BC = 0123H, DE = 0012H.</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Register</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>B</td>
+                            <td>01H</td>
+                        </tr>
+                        <tr>
+                            <td>C</td>
+                            <td>23H</td>
+                        </tr>
+                        <tr>
+                            <td>D</td>
+                            <td>00H</td>
+                        </tr>
+                        <tr>
+                            <td>E</td>
+                            <td>12H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Register HL = 0135H.</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Register</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>H</td>
+                            <td>01H</td>
+                        </tr>
+                        <tr>
+                            <td>L</td>
+                            <td>35H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>MOV H, B / MOV L, C: Load HL with BC value.</li>
+                        <li>MOV A, L / ADD E: Add low bytes.</li>
+                        <li>MOV L, A: Store low result in L.</li>
+                        <li>MOV A, H / ADC D: Add high bytes plus carry.</li>
+                        <li>MOV H, A: Store high result in H.</li>
+                        <li>HLT: Halt execution.</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>16-bit addition is done in two 8-bit steps.</li>
+                        <li>ADC includes the carry from the low-byte addition.</li>
+                        <li>HL stores the final 16-bit result.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 18 -->
+            <div class="practical" id="practical-18">
+                <h2>Practical 18: String Reverse Using Stack</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-18')">Toggle</button>
+                <div class="practical-content" id="content-18">
+                    <p><strong>📌 Problem Statement:</strong> Reverse characters in memory starting at 3050H until 0DH.
+                    </p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LXI H, 3050H
+MVI C, 00H
+COUNT: MOV A, M
+CPI 0DH
+JZ PUSH
+INX H
+INR C
+JMP COUNT
+PUSH: LXI H, 3050H
+PUSH_LOOP: MOV A, M
+PUSH PSW
+INX H
+DCR C
+JNZ PUSH_LOOP
+LXI H, 3050H
+POP_LOOP: POP PSW
+MOV M, A
+INX H
+DCR C
+JNZ POP_LOOP
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Memory 3050H..3053H contains 41H, 42H, 43H, 0DH ("ABC" followed by CR).</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>3050H</td>
+                            <td>41H</td>
+                        </tr>
+                        <tr>
+                            <td>3051H</td>
+                            <td>42H</td>
+                        </tr>
+                        <tr>
+                            <td>3052H</td>
+                            <td>43H</td>
+                        </tr>
+                        <tr>
+                            <td>3053H</td>
+                            <td>0DH</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Memory becomes 43H, 42H, 41H, 0DH after reversal.</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>3050H</td>
+                            <td>43H</td>
+                        </tr>
+                        <tr>
+                            <td>3051H</td>
+                            <td>42H</td>
+                        </tr>
+                        <tr>
+                            <td>3052H</td>
+                            <td>41H</td>
+                        </tr>
+                        <tr>
+                            <td>3053H</td>
+                            <td>0DH</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>Count characters until 0DH and store count in C.</li>
+                        <li>Reset HL to 3050H and push each character onto stack.</li>
+                        <li>After pushing, reset HL and pop characters back into memory.</li>
+                        <li>POP PSW restores the character into A, then MOV M, A stores it.
+                        </li>
+                        <li>HLT: Halt when reversal is complete.</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>Stack operations reverse the byte order.</li>
+                        <li>PUSH PSW and POP PSW transfer A through the stack.</li>
+                        <li>0DH marks the end of the string.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 19a -->
+            <div class="practical" id="practical-19a">
+                <h2>Practical 19a: 16-bit Addition using Registers</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-19a')">Toggle</button>
+                <div class="practical-content" id="content-19a">
+                    <p><strong>📌 Problem Statement:</strong> Add 16-bit values in BC and DE and store result in HL.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>MOV H, B
+MOV L, C
+MOV A, L
+ADD E
+MOV L, A
+MOV A, H
+ADC D
+MOV H, A
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Register pair BC = 0123H, DE = 0012H.</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Register</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>B</td>
+                            <td>01H</td>
+                        </tr>
+                        <tr>
+                            <td>C</td>
+                            <td>23H</td>
+                        </tr>
+                        <tr>
+                            <td>D</td>
+                            <td>00H</td>
+                        </tr>
+                        <tr>
+                            <td>E</td>
+                            <td>12H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>HL = 0135H.</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Register</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>H</td>
+                            <td>01H</td>
+                        </tr>
+                        <tr>
+                            <td>L</td>
+                            <td>35H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>MOV H, B / MOV L, C: Load HL from BC.</li>
+                        <li>MOV A, L / ADD E: Add low bytes.</li>
+                        <li>MOV L, A: Store low result in L.</li>
+                        <li>MOV A, H / ADC D: Add high bytes plus carry.</li>
+                        <li>MOV H, A: Store high result in H.</li>
+                        <li>HLT: Halt the program.</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>16-bit addition is built from two 8-bit operations.</li>
+                        <li>ADC includes the carry from the lower byte addition.</li>
+                        <li>HL holds the full 16-bit sum.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 19b -->
+            <div class="practical" id="practical-19b">
+                <h2>Practical 19b: 16-bit Subtraction using Registers</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-19b')">Toggle</button>
+                <div class="practical-content" id="content-19b">
+                    <p><strong>📌 Problem Statement:</strong> Subtract 16-bit DE from BC and store result in HL.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>MOV H, B
+MOV L, C
+MOV A, L
+SUB E
+MOV L, A
+MOV A, H
+SBB D
+MOV H, A
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Register pair BC = 0135H, DE = 0012H.</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Register</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>B</td>
+                            <td>01H</td>
+                        </tr>
+                        <tr>
+                            <td>C</td>
+                            <td>35H</td>
+                        </tr>
+                        <tr>
+                            <td>D</td>
+                            <td>00H</td>
+                        </tr>
+                        <tr>
+                            <td>E</td>
+                            <td>12H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>HL = 0123H.</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Register</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>H</td>
+                            <td>01H</td>
+                        </tr>
+                        <tr>
+                            <td>L</td>
+                            <td>23H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>MOV H, B / MOV L, C: Load HL from BC.</li>
+                        <li>MOV A, L / SUB E: Subtract low bytes.</li>
+                        <li>MOV L, A: Store the low result.</li>
+                        <li>MOV A, H / SBB D: Subtract high bytes with borrow.</li>
+                        <li>MOV H, A: Store the high result.</li>
+                        <li>HLT: Halt execution.</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>16-bit subtraction uses SUB and SBB sequentially.</li>
+                        <li>SBB subtracts the borrow from the low-byte stage.</li>
+                        <li>HL contains the final 16-bit difference.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 20 -->
+            <div class="practical" id="practical-20">
+                <h2>Practical 20: In-place Pair Swap</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-20')">Toggle</button>
+                <div class="practical-content" id="content-20">
+                    <p><strong>📌 Problem Statement:</strong> Swap 5 pairs of bytes between 3050H and 3059H using a
+                        subroutine.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LXI H, 3050H
+LXI D, 3059H
+MVI C, 05H
+LOOP: CALL SWAP
+INX H
+DCX D
+DCR C
+JNZ LOOP
+HLT
+
+SWAP: MOV A, M
+LDAX D
+MOV M, A
+MOV A, M
+STAX D
+RET</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Memory 3050H..3059H contains 01H, 02H, 03H, 04H, 05H, 06H, 07H, 08H, 09H, 0AH.</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>3050H</td>
+                            <td>01H</td>
+                        </tr>
+                        <tr>
+                            <td>3051H</td>
+                            <td>02H</td>
+                        </tr>
+                        <tr>
+                            <td>3052H</td>
+                            <td>03H</td>
+                        </tr>
+                        <tr>
+                            <td>3053H</td>
+                            <td>04H</td>
+                        </tr>
+                        <tr>
+                            <td>3054H</td>
+                            <td>05H</td>
+                        </tr>
+                        <tr>
+                            <td>3055H</td>
+                            <td>06H</td>
+                        </tr>
+                        <tr>
+                            <td>3056H</td>
+                            <td>07H</td>
+                        </tr>
+                        <tr>
+                            <td>3057H</td>
+                            <td>08H</td>
+                        </tr>
+                        <tr>
+                            <td>3058H</td>
+                            <td>09H</td>
+                        </tr>
+                        <tr>
+                            <td>3059H</td>
+                            <td>0AH</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Memory 3050H..3059H becomes 0AH, 09H, 08H, 07H, 06H, 05H, 04H, 03H, 02H, 01H.</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>3050H</td>
+                            <td>0AH</td>
+                        </tr>
+                        <tr>
+                            <td>3051H</td>
+                            <td>09H</td>
+                        </tr>
+                        <tr>
+                            <td>3052H</td>
+                            <td>08H</td>
+                        </tr>
+                        <tr>
+                            <td>3053H</td>
+                            <td>07H</td>
+                        </tr>
+                        <tr>
+                            <td>3054H</td>
+                            <td>06H</td>
+                        </tr>
+                        <tr>
+                            <td>3055H</td>
+                            <td>05H</td>
+                        </tr>
+                        <tr>
+                            <td>3056H</td>
+                            <td>04H</td>
+                        </tr>
+                        <tr>
+                            <td>3057H</td>
+                            <td>03H</td>
+                        </tr>
+                        <tr>
+                            <td>3058H</td>
+                            <td>02H</td>
+                        </tr>
+                        <tr>
+                            <td>3059H</td>
+                            <td>01H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LXI H, 3050H / LXI D, 3059H: Set source and destination pointers.</li>
+                        <li>MVI C, 05H: Set count for five swaps.</li>
+                        <li>CALL SWAP: Swap bytes at H and D using the subroutine.</li>
+                        <li>INX H / DCX D: Move H forward and D backward.</li>
+                        <li>DCR C / JNZ LOOP: Repeat until all pairs are swapped.</li>
+                        <li>HLT: Halt the program.</li>
+                        <li>SWAP: MOV A, M saves source byte, LDAX D loads destination byte.</li>
+                        <li>MOV M, A and STAX D complete the swap, then RET returns.</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>Uses a subroutine to swap values at two memory addresses.</li>
+                        <li>LDAX and STAX use DE as the pointer for destination access.</li>
+                        <li>INX and DCX move the two pointers in opposite directions.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 21 -->
+            <div class="practical" id="practical-21">
+                <h2>Practical 21: Nibble OR Operation</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-21')">Toggle</button>
+                <div class="practical-content" id="content-21">
+                    <p><strong>📌 Problem Statement:</strong> Take the lower nibble from 2000H and 2001H, OR them, and
+                        store the result at 2002H.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LDA 2000H
+ANI 0FH
+MOV B, A
+LDA 2001H
+ANI 0FH
+RLC
+RLC
+RLC
+RLC
+ORA B
+STA 2002H
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Memory values: 2000H = 3BH, 2001H = 27H</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>3BH</td>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>27H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Final memory value: 2002H = 0FH</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2002H</td>
+                            <td>0FH</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LDA 2000H: Load byte from 2000H into A.</li>
+                        <li>ANI 0FH: Mask the lower nibble only.</li>
+                        <li>MOV B, A: Save the masked lower nibble in B.</li>
+                        <li>LDA 2001H: Load byte from 2001H into A.</li>
+                        <li>ANI 0FH: Keep only the lower nibble of the second byte.</li>
+                        <li>RLC x4: Rotate A left four times to preserve the nibble.</li>
+                        <li>ORA B: Combine the two nibbles with OR.</li>
+                        <li>STA 2002H: Store the result at 2002H.</li>
+                        <li>HLT: Halt execution.</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>ANI 0FH extracts the lower nibble.</li>
+                        <li>RLC rotates bits within the accumulator.</li>
+                        <li>ORA merges two values using bitwise OR.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 22 -->
+            <div class="practical" id="practical-22">
+                <h2>Practical 22: 16-bit Addition</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-22')">Toggle</button>
+                <div class="practical-content" id="content-22">
+                    <p><strong>📌 Problem Statement:</strong> Add two 16-bit numbers stored at 2000H and 2002H and store
+                        the 16-bit result at 2004H.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LHLD 2000H
+XCHG
+LHLD 2002H
+MOV A, L
+ADD E
+MOV L, A
+MOV A, H
+ADC D
+MOV H, A
+SHLD 2004H
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Memory values: 2000H = 34H, 2001H = 12H, 2002H = 21H, 2003H = 43H</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>34H</td>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>12H</td>
+                        </tr>
+                        <tr>
+                            <td>2002H</td>
+                            <td>21H</td>
+                        </tr>
+                        <tr>
+                            <td>2003H</td>
+                            <td>43H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Final memory values: 2004H = 55H, 2005H = 55H</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2004H</td>
+                            <td>55H</td>
+                        </tr>
+                        <tr>
+                            <td>2005H</td>
+                            <td>55H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LHLD 2000H: Load 16-bit number at 2000H into HL.</li>
+                        <li>XCHG: Swap HL and DE to save the first operand in DE.</li>
+                        <li>LHLD 2002H: Load the second 16-bit number at 2002H into HL.</li>
+                        <li>MOV A, L: Move the low byte of the second operand into A.</li>
+                        <li>ADD E: Add the low byte of the first operand.</li>
+                        <li>MOV L, A: Save the result low byte in L.</li>
+                        <li>MOV A, H: Move the high byte of the second operand into A.</li>
+                        <li>ADC D: Add the high byte of the first operand plus carry.</li>
+                        <li>MOV H, A: Save the result high byte in H.</li>
+                        <li>SHLD 2004H: Store the 16-bit result at 2004H.</li>
+                        <li>HLT: Halt execution.</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>LHLD loads a 16-bit value into HL from memory.</li>
+                        <li>XCHG swaps HL and DE register pairs.</li>
+                        <li>SHLD stores the HL pair back into memory.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 23 -->
+            <div class="practical" id="practical-23">
+                <h2>Practical 23: Upper Nibble Weighted Sum</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-23')">Toggle</button>
+                <div class="practical-content" id="content-23">
+                    <p><strong>📌 Problem Statement:</strong> For 10 bytes starting at 2100H, calculate 4×(upper nibble)
+                        + (lower nibble) and store the results at 2000H.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LXI H, 2100H
+LXI D, 2000H
+MVI C, 0AH
+LOOP: MOV A, M
+ANI F0H
+RRC
+RRC
+RRC
+RRC
+MOV B, A
+MOV A, B
+ADD B
+ADD B
+ADD B
+MOV B, A
+MOV A, M
+ANI 0FH
+ADD B
+STAX D
+INX H
+INX D
+DCR C
+JNZ LOOP
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Memory values at 2100H..2109H are 12H, 34H, 56H, 78H, 9AH, 0BH, 0CH, 0DH, 0EH, 0FH.</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2100H</td>
+                            <td>12H</td>
+                        </tr>
+                        <tr>
+                            <td>2101H</td>
+                            <td>34H</td>
+                        </tr>
+                        <tr>
+                            <td>2102H</td>
+                            <td>56H</td>
+                        </tr>
+                        <tr>
+                            <td>2103H</td>
+                            <td>78H</td>
+                        </tr>
+                        <tr>
+                            <td>2104H</td>
+                            <td>9AH</td>
+                        </tr>
+                        <tr>
+                            <td>2105H</td>
+                            <td>0BH</td>
+                        </tr>
+                        <tr>
+                            <td>2106H</td>
+                            <td>0CH</td>
+                        </tr>
+                        <tr>
+                            <td>2107H</td>
+                            <td>0DH</td>
+                        </tr>
+                        <tr>
+                            <td>2108H</td>
+                            <td>0EH</td>
+                        </tr>
+                        <tr>
+                            <td>2109H</td>
+                            <td>0FH</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Final memory values at 2000H..2009H are 06H, 10H, 1AH, 24H, 2EH, 0BH, 0CH, 0DH, 0EH, 0FH.
+                        </li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>06H</td>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>10H</td>
+                        </tr>
+                        <tr>
+                            <td>2002H</td>
+                            <td>1AH</td>
+                        </tr>
+                        <tr>
+                            <td>2003H</td>
+                            <td>24H</td>
+                        </tr>
+                        <tr>
+                            <td>2004H</td>
+                            <td>2EH</td>
+                        </tr>
+                        <tr>
+                            <td>2005H</td>
+                            <td>0BH</td>
+                        </tr>
+                        <tr>
+                            <td>2006H</td>
+                            <td>0CH</td>
+                        </tr>
+                        <tr>
+                            <td>2007H</td>
+                            <td>0DH</td>
+                        </tr>
+                        <tr>
+                            <td>2008H</td>
+                            <td>0EH</td>
+                        </tr>
+                        <tr>
+                            <td>2009H</td>
+                            <td>0FH</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LXI H, 2100H: Point HL to input bytes.</li>
+                        <li>LXI D, 2000H: Point DE to output location.</li>
+                        <li>MVI C, 0AH: Set counter for 10 bytes.</li>
+                        <li>LOOP: MOV A, M: Load current input byte.</li>
+                        <li>ANI F0H: Mask the upper nibble.</li>
+                        <li>RRC x4: Rotate the upper nibble into the lower bits.</li>
+                        <li>MOV B, A: Save the upper nibble value in B.</li>
+                        <li>ADD B three times to compute 4×(upper nibble).</li>
+                        <li>MOV A, M / ANI 0FH: Load lower nibble from the input byte.</li>
+                        <li>ADD B: Add the weighted upper nibble to the lower nibble.</li>
+                        <li>STAX D: Store the result to output memory.</li>
+                        <li>INX H / INX D / DCR C / JNZ LOOP: Move pointers and repeat.</li>
+                        <li>HLT: Halt when all bytes are processed.</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>ANI F0H isolates the upper nibble.</li>
+                        <li>RRC x4 shifts the upper nibble into the lower side.</li>
+                        <li>The code computes 4×upper + lower for each byte.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 24 -->
+            <div class="practical" id="practical-24">
+                <h2>Practical 24: Decimal Tens Counter</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-24')">Toggle</button>
+                <div class="practical-content" id="content-24">
+                    <p><strong>📌 Problem Statement:</strong> Subtract 0AH repeatedly from 2000H, count how many times
+                        subtraction is done, and store the results.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LDA 2000H
+MVI B, 00H
+LOOP: CPI 0AH
+JC DONE
+SUI 0AH
+INR B
+JMP LOOP
+DONE: STA 2002H
+MOV A, B
+STA 2001H
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Memory value: 2000H = 27H</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>27H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Final memory values: 2002H = 07H, 2001H = 02H</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>02H</td>
+                        </tr>
+                        <tr>
+                            <td>2002H</td>
+                            <td>07H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LDA 2000H: Load the starting value into A.</li>
+                        <li>MVI B, 00H: Initialize the tens counter to zero.</li>
+                        <li>LOOP: CPI 0AH: Compare A with 10 decimal.</li>
+                        <li>JC DONE: If A < 0AH, stop.</li>
+                        <li>SUI 0AH: Subtract 10 from A.</li>
+                        <li>INR B: Increment the tens counter.</li>
+                        <li>JMP LOOP: Repeat until A < 0AH.</li>
+                        <li>DONE: STA 2002H: Store the remainder at 2002H.</li>
+                        <li>MOV A, B / STA 2001H: Store the count at 2001H.</li>
+                        <li>HLT: Halt execution.</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>CPI 0AH checks whether the number is less than 10.</li>
+                        <li>SUI 0AH subtracts 10 every time through the loop.</li>
+                        <li>The counter B stores how many tens were subtracted.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 25 -->
+            <div class="practical" id="practical-25">
+                <h2>Practical 25: BCD Add with DAA</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-25')">Toggle</button>
+                <div class="practical-content" id="content-25">
+                    <p><strong>📌 Problem Statement:</strong> Add two BCD numbers from 2000H and 2001H, adjust with DAA,
+                        and store the result at 2002H.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LDA 2000H
+MOV B, A
+LDA 2001H
+ADD B
+DAA
+STA 2002H
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Memory values: 2000H = 15H, 2001H = 27H</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>15H</td>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>27H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Final memory value: 2002H = 42H</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2002H</td>
+                            <td>42H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LDA 2000H: Load the first BCD number into A.</li>
+                        <li>MOV B, A: Save the first number in B.</li>
+                        <li>LDA 2001H: Load the second BCD number into A.</li>
+                        <li>ADD B: Add the first number to the second.</li>
+                        <li>DAA: Adjust the result for BCD format.</li>
+                        <li>STA 2002H: Store the adjusted BCD result.</li>
+                        <li>HLT: Halt execution.</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>DAA adjusts the accumulator after BCD addition.</li>
+                        <li>MOV B, A preserves the first operand.</li>
+                        <li>The final result is stored in memory at 2002H.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 26 -->
+            <div class="practical" id="practical-26">
+                <h2>Practical 26: BCD Subtract with DAA</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-26')">Toggle</button>
+                <div class="practical-content" id="content-26">
+                    <p><strong>📌 Problem Statement:</strong> Subtract the BCD number at 2000H from the BCD number at
+                        2001H, adjust with DAA, and store the result at 2002H.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LDA 2000H
+MOV B, A
+LDA 2001H
+SUB B
+DAA
+STA 2002H
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Memory values: 2000H = 18H, 2001H = 45H</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>18H</td>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>45H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Final memory value: 2002H = 17H</li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2002H</td>
+                            <td>17H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LDA 2000H: Load the first BCD number into A.</li>
+                        <li>MOV B, A: Preserve the first operand in B.</li>
+                        <li>LDA 2001H: Load the second BCD number into A.</li>
+                        <li>SUB B: Subtract the first number from the second.</li>
+                        <li>DAA: Adjust the result for BCD subtraction.</li>
+                        <li>STA 2002H: Store the adjusted result.</li>
+                        <li>HLT: Halt execution.</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>SUB performs the BCD subtraction in the accumulator.</li>
+                        <li>DAA corrects the result to valid BCD format.</li>
+                        <li>Result is saved in memory at 2002H.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 27 -->
+            <div class="practical" id="practical-27">
+                <h2>Practical 27: Fibonacci Sequence Generator</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-27')">Toggle</button>
+                <div class="practical-content" id="content-27">
+                    <p><strong>📌 Problem Statement:</strong> Generate the first 10 Fibonacci numbers starting at 2000H.
+                    </p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LXI H, 2000H
+MVI B, 00H
+MVI C, 01H
+MOV M, B
+INX H
+MOV M, C
+MVI D, 08H
+LOOP: MOV A, B
+ADD C
+MOV B, C
+MOV C, A
+INX H
+MOV M, A
+DCR D
+JNZ LOOP
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Registers and memory are initialized by the program: B = 00H, C = 01H, 2000H = 00H, 2001H =
+                            01H.</li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Register / Location</th>
+                            <th>Initial Value</th>
+                        </tr>
+                        <tr>
+                            <td>B</td>
+                            <td>00H</td>
+                        </tr>
+                        <tr>
+                            <td>C</td>
+                            <td>01H</td>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>00H</td>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>01H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Final memory values at 2000H..2009H are 00H, 01H, 01H, 02H, 03H, 05H, 08H, 0DH, 15H, 22H.
+                        </li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>2000H</td>
+                            <td>00H</td>
+                        </tr>
+                        <tr>
+                            <td>2001H</td>
+                            <td>01H</td>
+                        </tr>
+                        <tr>
+                            <td>2002H</td>
+                            <td>01H</td>
+                        </tr>
+                        <tr>
+                            <td>2003H</td>
+                            <td>02H</td>
+                        </tr>
+                        <tr>
+                            <td>2004H</td>
+                            <td>03H</td>
+                        </tr>
+                        <tr>
+                            <td>2005H</td>
+                            <td>05H</td>
+                        </tr>
+                        <tr>
+                            <td>2006H</td>
+                            <td>08H</td>
+                        </tr>
+                        <tr>
+                            <td>2007H</td>
+                            <td>0DH</td>
+                        </tr>
+                        <tr>
+                            <td>2008H</td>
+                            <td>15H</td>
+                        </tr>
+                        <tr>
+                            <td>2009H</td>
+                            <td>22H</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LXI H, 2000H: Point HL to the sequence start.</li>
+                        <li>MVI B, 00H and MVI C, 01H: Set first two Fibonacci values.</li>
+                        <li>MOV M, B / INX H / MOV M, C: Store 00H and 01H at 2000H and 2001H.</li>
+                        <li>MVI D, 08H: Set the loop counter for the remaining eight values.</li>
+                        <li>LOOP: MOV A, B / ADD C: Calculate the next Fibonacci number.</li>
+                        <li>MOV B, C / MOV C, A: Advance the sequence registers.</li>
+                        <li>INX H / MOV M, A: Store the next value in memory.</li>
+                        <li>DCR D / JNZ LOOP: Repeat until all values are stored.</li>
+                        <li>HLT: Halt execution.</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>The program generates Fibonacci numbers by adding the two previous values.</li>
+                        <li>It stores the sequence sequentially in memory starting from 2000H.</li>
+                        <li>Registers B and C hold the previous two Fibonacci values.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practical 28 -->
+            <div class="practical" id="practical-28">
+                <h2>Practical 28: 16-bit Subtraction Pairs</h2>
+                <button class="collapse-btn" onclick="toggleCollapse('content-28')">Toggle</button>
+                <div class="practical-content" id="content-28">
+                    <p><strong>📌 Problem Statement:</strong> For five pairs starting at XX50H, subtract each pair from
+                        the corresponding 16-bit value at XX90H and store the result back at XX90H.</p>
+                    <p><strong>💻 8085 Program:</strong></p>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        <pre>LXI H, XX50H
+LXI D, XX90H
+MVI C, 05H
+LOOP: MOV A, M
+MOV B, A
+INX H
+MOV A, M
+MOV E, A
+LDAX D
+SUB B
+STAX D
+INX D
+LDAX D
+SBB E
+STAX D
+INX D
+DCR C
+JNZ LOOP
+HLT</pre>
+                    </div>
+                    <p><strong>📥 Input:</strong></p>
+                    <ul>
+                        <li>Source pairs at XX50H..XX59H: 02H, 01H, 05H, 03H, 08H, 02H, 0AH, 04H, 0CH, 05H.</li>
+                        <li>Destination 16-bit values at XX90H..XX99H: 20H, 10H, 40H, 10H, 60H, 10H, 80H, 10H, A0H, 10H.
+                        </li>
+                    </ul>
+                    <p><strong>📊 Input Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>XX50H</td>
+                            <td>02H</td>
+                        </tr>
+                        <tr>
+                            <td>XX51H</td>
+                            <td>01H</td>
+                        </tr>
+                        <tr>
+                            <td>XX52H</td>
+                            <td>05H</td>
+                        </tr>
+                        <tr>
+                            <td>XX53H</td>
+                            <td>03H</td>
+                        </tr>
+                        <tr>
+                            <td>XX54H</td>
+                            <td>08H</td>
+                        </tr>
+                        <tr>
+                            <td>XX55H</td>
+                            <td>02H</td>
+                        </tr>
+                        <tr>
+                            <td>XX56H</td>
+                            <td>0AH</td>
+                        </tr>
+                        <tr>
+                            <td>XX57H</td>
+                            <td>04H</td>
+                        </tr>
+                        <tr>
+                            <td>XX58H</td>
+                            <td>0CH</td>
+                        </tr>
+                        <tr>
+                            <td>XX59H</td>
+                            <td>05H</td>
+                        </tr>
+                        <tr>
+                            <td>XX90H</td>
+                            <td>20H</td>
+                        </tr>
+                        <tr>
+                            <td>XX91H</td>
+                            <td>10H</td>
+                        </tr>
+                        <tr>
+                            <td>XX92H</td>
+                            <td>40H</td>
+                        </tr>
+                        <tr>
+                            <td>XX93H</td>
+                            <td>10H</td>
+                        </tr>
+                        <tr>
+                            <td>XX94H</td>
+                            <td>60H</td>
+                        </tr>
+                        <tr>
+                            <td>XX95H</td>
+                            <td>10H</td>
+                        </tr>
+                        <tr>
+                            <td>XX96H</td>
+                            <td>80H</td>
+                        </tr>
+                        <tr>
+                            <td>XX97H</td>
+                            <td>10H</td>
+                        </tr>
+                        <tr>
+                            <td>XX98H</td>
+                            <td>A0H</td>
+                        </tr>
+                        <tr>
+                            <td>XX99H</td>
+                            <td>10H</td>
+                        </tr>
+                    </table>
+                    <p><strong>📤 Output:</strong></p>
+                    <ul>
+                        <li>Final 16-bit values at XX90H..XX99H are 1EH, 0FH, 3BH, 0DH, 58H, 0EH, 7CH, 0CH, 94H, 0AH.
+                        </li>
+                    </ul>
+                    <p><strong>📊 Output Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Location</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>XX90H</td>
+                            <td>1EH</td>
+                        </tr>
+                        <tr>
+                            <td>XX91H</td>
+                            <td>0FH</td>
+                        </tr>
+                        <tr>
+                            <td>XX92H</td>
+                            <td>3BH</td>
+                        </tr>
+                        <tr>
+                            <td>XX93H</td>
+                            <td>0DH</td>
+                        </tr>
+                        <tr>
+                            <td>XX94H</td>
+                            <td>58H</td>
+                        </tr>
+                        <tr>
+                            <td>XX95H</td>
+                            <td>0EH</td>
+                        </tr>
+                        <tr>
+                            <td>XX96H</td>
+                            <td>7CH</td>
+                        </tr>
+                        <tr>
+                            <td>XX97H</td>
+                            <td>0CH</td>
+                        </tr>
+                        <tr>
+                            <td>XX98H</td>
+                            <td>94H</td>
+                        </tr>
+                        <tr>
+                            <td>XX99H</td>
+                            <td>0AH</td>
+                        </tr>
+                    </table>
+                    <p><strong>⚙️ Step-by-Step Explanation:</strong></p>
+                    <ol>
+                        <li>LXI H, XX50H: Point HL to the first source pair.</li>
+                        <li>LXI D, XX90H: Point DE to the first destination word.</li>
+                        <li>MVI C, 05H: Set counter for five pairs.</li>
+                        <li>LOOP: MOV A, M / MOV B, A: Load the first byte and save it in B.</li>
+                        <li>INX H / MOV A, M / MOV E, A: Load the second byte and save it in E.</li>
+                        <li>LDAX D / SUB B / STAX D: Subtract the first byte from the destination low byte and store it.
+                        </li>
+                        <li>INX D / LDAX D / SBB E / STAX D: Subtract the second byte plus borrow from the destination
+                            high byte.</li>
+                        <li>INX D / DCR C / JNZ LOOP: Advance to the next destination word and repeat.</li>
+                        <li>HLT: Halt execution.</li>
+                    </ol>
+                    <p><strong>🧠 Viva Explanation:</strong></p>
+                    <ul>
+                        <li>LDAX and STAX use the DE pointer to load and store memory.</li>
+                        <li>SBB subtracts with borrow from the high byte.</li>
+                        <li>The program processes five pairs of source bytes and adjusts corresponding 16-bit
+                            destination values.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const theme = body.getAttribute('data-theme');
+            body.setAttribute('data-theme', theme === 'light' ? 'dark' : 'light');
+            const toggle = document.querySelector('.theme-toggle');
+            toggle.textContent = theme === 'light' ? '☀️' : '🌙';
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const main = document.getElementById('main-content');
+            sidebar.classList.toggle('collapsed');
+            main.classList.toggle('sidebar-collapsed');
+        }
+
+        function toggleCollapse(id) {
+            const content = document.getElementById(id);
+            content.classList.toggle('collapsed');
+        }
+
+        function copyCode(btn) {
+            const code = btn.nextElementSibling.textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        }
+    </script>
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+</body>
+
+</html>
